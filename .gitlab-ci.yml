@@ -1,0 +1,31 @@
+stages:
+  - validate
+  - build
+  - deploy
+
+variables:
+  IMAGE_NAME: fastapi-production-template
+
+pytest:
+  tags:
+    - docker
+  stage: validate
+  script:
+    - sh scripts/ci-test.sh
+
+build:
+  tags:
+    - docker
+  stage: build
+  script:
+    - sh scripts/ci-build.sh $CI_COMMIT_SHORT_SHA
+
+deploy:
+  tags:
+    - docker
+  stage: deploy
+  resource_group: production
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - sh scripts/deploy.sh $CI_COMMIT_SHORT_SHA

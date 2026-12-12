@@ -1,0 +1,31 @@
+# Dependabot proposes pull requests for outdated dependencies. GitHub only: on
+# GitLab, use Renovate for the same job.
+version: 2
+updates:
+  # requirements.txt and requirements-dev.txt are pinned lock files generated
+  # with `uv pip compile`. A proposed bump is checked by CI; when one dependency
+  # needs others to move with it, recompile the lock files instead of merging.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # The base image in the Dockerfile.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Moving to another Python minor version is a deliberate decision: it also
+      # changes the CI image and the version the lock files are compiled for.
+      - dependency-name: "python"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+
+  # The actions used in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

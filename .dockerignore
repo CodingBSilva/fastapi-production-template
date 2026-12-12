@@ -1,0 +1,34 @@
+# VCS and CI
+.git/
+.gitignore
+.gitattributes
+.github/
+.gitlab-ci.yml
+
+# Secrets and local environment
+.env
+.env.*
+.venv/
+venv/
+
+# Python caches and tool output
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Not needed inside the image
+tests/
+scripts/
+assets/
+*.md
+requirements.in
+requirements-dev.in
+requirements-dev.txt
+.flake8
+

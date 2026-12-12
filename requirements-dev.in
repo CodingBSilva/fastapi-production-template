@@ -1,0 +1,9 @@
+# Development and CI dependencies. Compile with (after requirements.txt):
+#   uv pip compile requirements-dev.in --universal --python-version 3.12 -c requirements.txt -o requirements-dev.txt
+-r requirements.in
+pytest
+pytest-cov
+# Starlette's TestClient now expects httpx2 (it warns when only httpx is installed)
+httpx2
+black
+flake8
